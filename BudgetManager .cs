@@ -8,5 +8,25 @@ namespace BudgetTracker
 {
     internal class BudgetManager
     {
+
+        public List<Transaction> Transactions;
+
+
+        public void AddTransaction()
+        {
+
+        }
+        public void ShowAll()
+        {
+
+        }
+        public void CalculateBalance()
+        {
+
+        }
+        public void DeleteTransaction()
+        {
+
+        }
     }
 }
