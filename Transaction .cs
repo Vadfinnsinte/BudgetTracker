@@ -14,8 +14,8 @@ namespace BudgetTracker
         public void ShowInfo()
         {
             var table = new Table();
-            table.AddColumn("Fält");
-            table.AddColumn("Värde");
+            table.AddColumn("Field");
+            table.AddColumn("Value");
 
             table.AddRow("Description", Description);
             table.AddRow("Amount", Amount.ToString());
@@ -25,7 +25,7 @@ namespace BudgetTracker
             var panel = new Panel(table)
             {
                 Border = BoxBorder.Rounded,
-                Header = new PanelHeader("Transaktion", Justify.Center),
+                Header = new PanelHeader("transaction", Justify.Center),
             };
 
             AnsiConsole.Write(panel);
