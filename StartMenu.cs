@@ -6,7 +6,7 @@ namespace BudgetTracker
 
     internal class StartMenu
     {
-        private BudgetManager _manager;
+        private BudgetManager _manager; // To make sure the same manager(transaktions) is used everywhere. 
            public string Choice;
 
         public StartMenu(BudgetManager manager)
@@ -19,7 +19,7 @@ namespace BudgetTracker
 
 
 
-        bool keepRunning = true;
+        bool keepRunning = true; // keeps the menu running
 
             while (keepRunning)
             {
