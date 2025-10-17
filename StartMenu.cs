@@ -30,42 +30,42 @@ namespace BudgetTracker
                                .HighlightStyle(new Style(Color.Yellow))
                                .AddChoices(new[]
                                {
-                        "Lägg till transaktion",
-                        "Visa alla transaktioner",
-                        "Visa total balans",
-                        "Ta bort transaktion",
-                        "Avsluta programmet"
+                        "Add Transaction",
+                        "View All Transactions",
+                        "View Total Balance",
+                        "Delete Transaction",
+                        "Exit Program"
                                }));
 
                 switch (Choice)
                 {
-                    case "Lägg till transaktion":
+                    case "Add Transaction":
                         _manager.AddTransaction();
                         Thread.Sleep(2000);
                         Console.Clear();
                         break;
 
-                    case "Visa alla transaktioner":
+                    case "View All Transactions":
                         _manager.ShowAll();
                         Thread.Sleep(2000);
                         Console.Clear();
                         break;
 
-                    case "Visa total balans":
+                    case "View Total Balance":
                         _manager.CalculateBalance();
                         Thread.Sleep(2000);
                         Console.Clear();
                         break;
 
-                    case "Ta bort transaktion":
+                    case "Delete Transaction":
                         _manager.DeleteTransaction();
                         Thread.Sleep(2000);
                         Console.Clear();
                         break;
 
-                    case "Avsluta programmet":
+                    case "Exit Program":
                         keepRunning = false;
-                        AnsiConsole.MarkupLine("[red]Programmet avslutas...[/]");
+                        AnsiConsole.MarkupLine("[red]Exeting Program...[/]");
                         break;
                 }
 
