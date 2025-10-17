@@ -1,7 +1,4 @@
-﻿
-
-using Spectre.Console;
-
+﻿using Spectre.Console;
 
 
 namespace BudgetTracker
@@ -54,15 +51,21 @@ namespace BudgetTracker
                 }
             }
 
-            string category = AnsiConsole.Prompt(
-                         new TextPrompt<string>("Category:"));
-            if (category.ToLower() == "e")
+            string categoryChoice = AnsiConsole.Prompt(
+                new SelectionPrompt<string>()
+                    .Title("[blue]Category:[/]")
+                    .HighlightStyle(new Style(Color.Green))
+                    .AddChoices(new[] { "Paycheck", "Bills", "Food", "Medicin", "Misc", "Back to main menu", })
+            );
+
+            if (categoryChoice.ToLower() == "back to main menu")
             {
                 AnsiConsole.MarkupLine("[red]Exiting to menu..[/]");
                 return;
             }
-            string date = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
 
+            string date = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
+            string category = categoryChoice;
 
             Transaction transaction = new Transaction
             {
@@ -97,22 +100,46 @@ namespace BudgetTracker
         }
         public void ShowAll()
         {
+            if (Transactions.Count == 0)
+            {
+                AnsiConsole.MarkupLine("[red]No transaction history.[/]");
+                return;
+            }
+
+            string sortChoice = AnsiConsole.Prompt(
+                new SelectionPrompt<string>()
+                    .Title("[blue]Sort transactions by:[/]")
+                    .AddChoices(new[] { "Date", "Amount", "Category", "No Sort" })
+            );
+
+
+            List<Transaction> sortedTransactions = Transactions.ToList();
+
+            switch (sortChoice)
+            {
+                case "Date":
+                    sortedTransactions = sortedTransactions.OrderBy(t => t.Date).ToList();
+                    break;
+                case "Amount":
+                    sortedTransactions = sortedTransactions.OrderByDescending(t => t.Amount).ToList();
+                    break;
+                case "Category":
+                    sortedTransactions = sortedTransactions.OrderBy(t => t.Category).ToList();
+                    break;
+                case "No Sort":
+                default:
+                    break;
+            }
+
             bool isShowing = true;
             while (isShowing)
             {
-                if (Transactions.Count == 0)
+                foreach (Transaction t in sortedTransactions)
                 {
-                    AnsiConsole.MarkupLine("[red]No transaction history.[/]");
+                    t.ShowInfo();
                 }
-                else
-                {
-                    foreach (Transaction t in Transactions)
-                    {
-                        t.ShowInfo();
-                    }
-                }
-                if (Close()) return;
 
+                if (Close()) return;
             }
         }
         public void CalculateBalance()
@@ -122,6 +149,7 @@ namespace BudgetTracker
             var panel = new Panel($"[{color}]Your Balance is {Balance} USD[/]")
                      .Border(BoxBorder.Rounded)
                      .BorderColor(Color.Green);
+
             AnsiConsole.Write(panel);
             Close();
 
@@ -142,7 +170,89 @@ namespace BudgetTracker
         }
         public void DeleteTransaction()
         {
-            Console.WriteLine("Coming soon..");
+            if (Transactions.Count == 0)
+            {
+                AnsiConsole.MarkupLine("[red]No transactions to delete.[/]");
+                return;
+            }
+
+
+            var choices = new List<string> { "[red]Back to menu[/]" };
+            choices.AddRange(Transactions
+                .Select((t, i) => $"{i + 1}. | {t.Description} | {t.Amount} USD | {t.Category} | {t.Date} |")); // Creates a list of strings to work as choises for selectionPromt.
+
+            string selection = AnsiConsole.Prompt(
+                new SelectionPrompt<string>()
+                    .Title("[blue]Select a transaction to delete:[/]")
+                    .HighlightStyle(new Style(Color.Green))
+                    .PageSize(10)
+                    .AddChoices(choices)
+            );
+
+
+            if (selection == "[yellow]Back[/]")
+            {
+                AnsiConsole.MarkupLine("[red]Returning to menu...[/]");
+                return;
+            }
+            else
+            {
+
+                int indexToDelete = choices.IndexOf(selection) - 1;
+
+
+                var confirm = AnsiConsole.Prompt(
+                    new TextPrompt<string>($"Are you sure you want to delete this transaction? ([green]y[/]/[red]n[/])")
+                        .Validate(input => input.ToLower() == "y" || input.ToLower() == "n"
+                            ? ValidationResult.Success()
+                            : ValidationResult.Error("[red]Please enter y or n[/]"))
+                );
+
+                if (confirm.ToLower() == "y")
+                {
+
+                    Balance -= Transactions[indexToDelete].Amount;
+
+                    Transactions.RemoveAt(indexToDelete);
+                    AnsiConsole.MarkupLine("[green]Transaction deleted![/]");
+                }
+                else
+                {
+                    AnsiConsole.MarkupLine("[yellow]Deletion cancelled.[/]");
+                }
+
+            }
+
+        }
+        public void ShowStatistics()
+        {
+            int numberOfTransactions = Transactions.Count;
+            double totalExpenses = 0;
+            double totalIncome = 0;
+
+            foreach(Transaction t in Transactions)
+            {
+                if (t.Amount < 0)
+                {
+                    totalExpenses += t.Amount;
+                }
+                else
+                {
+                    totalIncome += t.Amount;
+                }
+            }
+            var text = new Markup(
+                $"[yellow]Transactions:[/] {numberOfTransactions}\n" +
+                $"[yellow]Total expenses:[/] [red]{totalExpenses}[/]\n" +
+                $"[yellow]Total income:[/] [green]{totalIncome}[/]"
+            );
+            var panel = new Panel(text)
+                         .Border(BoxBorder.Rounded)
+                         .Padding(1, 1)
+                         .BorderColor(Color.DarkCyan)
+                         .Header("[yellow]Summary[/]");
+            AnsiConsole.Write(panel);
+            Close();
         }
     }
 }

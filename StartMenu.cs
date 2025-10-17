@@ -30,8 +30,9 @@ namespace BudgetTracker
                                {
                                     "Add Transaction",
                                     "View All Transactions",
-                                    "View Total Balance",
                                     "Delete Transaction",
+                                    "View Total Balance",
+                                    "Show statistics",
                                     "Exit Program"
                                }));
 
@@ -39,31 +40,37 @@ namespace BudgetTracker
                 {
                     case "Add Transaction":
                         _manager.AddTransaction();
-                        Thread.Sleep(2000);
+                        Thread.Sleep(1000);
                         Console.Clear();
                         break;
 
                     case "View All Transactions":
                         _manager.ShowAll();
-                        Thread.Sleep(2000);
+                        Thread.Sleep(1000);
+                        Console.Clear();
+                        break;
+
+                    case "Show statistics":
+                        _manager.ShowStatistics();
+                        Thread.Sleep(1000);
                         Console.Clear();
                         break;
 
                     case "View Total Balance":
                         _manager.CalculateBalance();
-                        Thread.Sleep(2000);
+                        Thread.Sleep(1000);
                         Console.Clear();
                         break;
 
                     case "Delete Transaction":
                         _manager.DeleteTransaction();
-                        Thread.Sleep(2000);
+                        Thread.Sleep(1000);
                         Console.Clear();
                         break;
 
                     case "Exit Program":
                         keepRunning = false;
-                        AnsiConsole.MarkupLine("[red]Exiting  Program...[/]");
+                        AnsiConsole.MarkupLine("[red]Exiting program...[/]");
                         break;
                 }
 
