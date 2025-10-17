@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
 
 namespace BudgetTracker
 {
@@ -14,19 +10,19 @@ namespace BudgetTracker
 
         public void AddTransaction()
         {
-
+            Console.WriteLine("Coming soon..");
         }
         public void ShowAll()
         {
-
+            Console.WriteLine("Coming soon..");
         }
         public void CalculateBalance()
         {
-
+            Console.WriteLine("Coming soon..");
         }
         public void DeleteTransaction()
         {
-
+            Console.WriteLine("Coming soon..");
         }
     }
 }
