@@ -1,8 +1,7 @@
-﻿
-using Spectre.Console;
-using System.Transactions;
+﻿using Spectre.Console;
 
-namespace BudgetTracker
+
+namespace BudgetTracker.bankClasses
 {
     internal class Transaction
     {
@@ -13,20 +12,24 @@ namespace BudgetTracker
 
         public void ShowInfo()
         {
-            var table = new Table();
+            var table = new Table()
+                .Border(TableBorder.Ascii2)
+                .BorderColor(Color.DarkCyan);
+
+
             table.AddColumn("Field");
             table.AddColumn("Value");
 
-            table.AddRow("Description", Description);
-            table.AddRow("Amount", Amount.ToString());
-            table.AddRow("Category", Category);
-            table.AddRow("Date", Date);
+            table.AddRow("Description:", Description);
+            table.AddRow("Amount:", Amount.ToString());
+            table.AddRow("Category:", Category);
+            table.AddRow("Date:", Date);
 
             var panel = new Panel(table)
             {
                 Border = BoxBorder.Rounded,
                 Header = new PanelHeader("transaction", Justify.Center),
-            };
+            }.BorderColor(Color.DarkCyan);
 
             AnsiConsole.Write(panel);
         }

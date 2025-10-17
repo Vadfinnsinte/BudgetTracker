@@ -1,4 +1,7 @@
-﻿namespace BudgetTracker
+﻿using BudgetTracker.bankClasses;
+using BudgetTracker.Menu;
+
+namespace BudgetTracker
 {
     internal class Program
     {
