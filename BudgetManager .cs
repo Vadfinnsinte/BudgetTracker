@@ -1,7 +1,7 @@
 ﻿
 
 using Spectre.Console;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+
 
 
 namespace BudgetTracker
@@ -10,7 +10,7 @@ namespace BudgetTracker
     {
 
         public List<Transaction> Transactions;
-    // add balance
+        public double Balance = 0;
 
         public BudgetManager()
         {
@@ -19,20 +19,19 @@ namespace BudgetTracker
 
         public void AddTransaction()
         {
-            AnsiConsole.MarkupLine("[yellow]Add transaktion. (write E to exit)[/]");
+            AnsiConsole.MarkupLine("[yellow]Add transaction. (write E to exit)[/]");
             string description = AnsiConsole.Prompt(
                          new TextPrompt<string>("Description:"));
-            if (description.ToLower() == "e") { AnsiConsole.MarkupLine("[red]Exeting to menu..[/]"); return; }
+            if (description.ToLower() == "e") { AnsiConsole.MarkupLine("[red]Exiting to menu..[/]"); return; }
 
             bool isCorrectNumber = false;
             double amount = 0;
+
             while (!isCorrectNumber)
             {
-
-
                 string amountInput = AnsiConsole.Prompt(
-                             new TextPrompt<string>("Belopp?")
-        );
+                             new TextPrompt<string>("Amount(in usd):")
+                 );
 
                 if (amountInput.ToLower() == "e") isCorrectNumber = true;
 
@@ -40,12 +39,12 @@ namespace BudgetTracker
                 {
                     if (amountInput.ToLower() == "e")
                     {
-                        AnsiConsole.MarkupLine("[red]Exeting to menu..[/]");
+                        AnsiConsole.MarkupLine("[red]Exiting to menu..[/]");
                         return;
                     }
                     else
                     {
-                        AnsiConsole.MarkupLine("[red]Ogiltigt belopp. Försök igen.[/]");
+                        AnsiConsole.MarkupLine("[red]Invalid amount. Please try again.[/]");
                     }
 
                 }
@@ -56,10 +55,10 @@ namespace BudgetTracker
             }
 
             string category = AnsiConsole.Prompt(
-                         new TextPrompt<string>("Category?"));
+                         new TextPrompt<string>("Category:"));
             if (category.ToLower() == "e")
             {
-                AnsiConsole.MarkupLine("[red]Exeting to menu..[/]");
+                AnsiConsole.MarkupLine("[red]Exiting to menu..[/]");
                 return;
             }
             string date = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
@@ -78,15 +77,16 @@ namespace BudgetTracker
                         new TextPrompt<string>("Do you want to save this information? ([green]y[/]/[red]n[/])")
                             .Validate(input =>
                                 input.ToLower() == "y" || input.ToLower() == "n"
-                                    ? ValidationResult.Success()
+                                    ? ValidationResult.Success() 
                                     : ValidationResult.Error("[red]Please enter y or n[/]")
                             )
-                    );
+                    ); // Validate the user wants to save transaction.
 
             if (confirmation.ToLower() == "y")
             {
                 Transactions.Add(transaction);
                 AnsiConsole.MarkupLine("[green]Transaction saved![/]");
+                Balance += transaction.Amount;
             }
             else
             {
@@ -109,8 +109,8 @@ namespace BudgetTracker
                     foreach (Transaction t in Transactions)
                     {
                         var table = new Table();
-                        table.AddColumn("Fält");
-                        table.AddColumn("Värde");
+                        table.AddColumn("Field");
+                        table.AddColumn("Value");
 
                         table.AddRow("Description", t.Description);
                         table.AddRow("Amount", t.Amount.ToString());
@@ -120,7 +120,8 @@ namespace BudgetTracker
                         var panel = new Panel(table)
                         {
                             Border = BoxBorder.Rounded,
-                            Header = new PanelHeader("Transaktion", Justify.Center),
+                            Header = new PanelHeader("transaction", Justify.Center),
+
                         };
 
                         AnsiConsole.Write(panel);
@@ -133,15 +134,31 @@ namespace BudgetTracker
                 if (input.ToLower() == "e")
                 {
                     isShowing = false;
-                    AnsiConsole.MarkupLine("[red]Exeting to menu...[/]");
+                    AnsiConsole.MarkupLine("[red]Exiting to menu...[/]");
                 }
 
             }
         }
         public void CalculateBalance()
         {
-            Console.WriteLine("Coming soon..");
+            var color = Balance >= 0 ? "green" : "red";
+
+            var panel = new Panel($"[{color}]Your Balance is {Balance} USD[/]")
+                     .Border(BoxBorder.Rounded)
+                     .BorderColor(Color.Green);
+            AnsiConsole.Write(panel);
+            AnsiConsole.MarkupLine("[yellow]Press [green]E[/] to exit to menu...[/]");
+
+            ConsoleKeyInfo keyInfo = Console.ReadKey(intercept: true);
+
+            if (keyInfo.Key == ConsoleKey.E)
+            {
+                AnsiConsole.MarkupLine("\n[red]Exiting to menu...[/]");
+
+                return;
+            }
         }
+
         public void DeleteTransaction()
         {
             Console.WriteLine("Coming soon..");
