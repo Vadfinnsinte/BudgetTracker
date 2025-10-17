@@ -16,10 +16,11 @@ namespace BudgetTracker
 
         public void AddTransaction()
         {
-            AnsiConsole.MarkupLine("[yellow]Add transaction. (write E to exit)[/]");
+            AnsiConsole.MarkupLine("[blue]Add transaction. (write E to exit)[/]");
+
             string description = AnsiConsole.Prompt(
                          new TextPrompt<string>("Description:"));
-            if (description.ToLower() == "e") { AnsiConsole.MarkupLine("[red]Exiting to menu..[/]"); return; }
+            if (description.ToLower() == "e") { AnsiConsole.MarkupLine("[red]Returning to menu..[/]"); return; }
 
             bool isCorrectNumber = false; // keeps Amount running until canceled or correct input.
             double amount = 0;
@@ -30,13 +31,12 @@ namespace BudgetTracker
                              new TextPrompt<string>("Amount(in usd):")
                  );
 
-                if (amountInput.ToLower() == "e") isCorrectNumber = true;
-
+                // checks input to make sure if it´s a cancel, invalid input or number. 
                 if (!double.TryParse(amountInput, out amount))
                 {
                     if (amountInput.ToLower() == "e")
                     {
-                        AnsiConsole.MarkupLine("[red]Exiting to menu..[/]");
+                        AnsiConsole.MarkupLine("[red]Returning to menu..[/]");
                         return;
                     }
                     else
@@ -53,14 +53,14 @@ namespace BudgetTracker
 
             string categoryChoice = AnsiConsole.Prompt(
                 new SelectionPrompt<string>()
-                    .Title("[blue]Category:[/]")
+                    .Title("[white]Category:[/]")
                     .HighlightStyle(new Style(Color.Green))
                     .AddChoices(new[] { "Paycheck", "Bills", "Food", "Medicin", "Misc", "Back to main menu", })
             );
 
             if (categoryChoice.ToLower() == "back to main menu")
             {
-                AnsiConsole.MarkupLine("[red]Exiting to menu..[/]");
+                AnsiConsole.MarkupLine("[red]Returning to menu..[/]");
                 return;
             }
 
@@ -74,6 +74,7 @@ namespace BudgetTracker
                 Category = category,
                 Date = date
             };
+
             transaction.ShowInfo();
 
             string confirmation = AnsiConsole.Prompt(
@@ -112,7 +113,7 @@ namespace BudgetTracker
                     .AddChoices(new[] { "Date", "Amount", "Category", "No Sort" })
             );
 
-
+            // new list so the original one still exists
             List<Transaction> sortedTransactions = Transactions.ToList();
 
             switch (sortChoice)
@@ -148,25 +149,11 @@ namespace BudgetTracker
 
             var panel = new Panel($"[{color}]Your Balance is {Balance} USD[/]")
                      .Border(BoxBorder.Rounded)
-                     .BorderColor(Color.Green);
+                     .BorderColor(Color.DarkCyan);
 
             AnsiConsole.Write(panel);
             Close();
 
-        }
-        public bool Close()
-        {
-            AnsiConsole.MarkupLine("[yellow]Press [green]E[/] to exit to menu...[/]");
-
-            ConsoleKeyInfo keyInfo = Console.ReadKey(intercept: true);
-
-            if (keyInfo.Key == ConsoleKey.E)
-            {
-                AnsiConsole.MarkupLine("\n[red]Exiting to menu...[/]");
-
-                return true;
-            }
-            return false;
         }
         public void DeleteTransaction()
         {
@@ -189,8 +176,7 @@ namespace BudgetTracker
                     .AddChoices(choices)
             );
 
-
-            if (selection == "[yellow]Back[/]")
+            if (selection == "[red]Back to menu[/]")
             {
                 AnsiConsole.MarkupLine("[red]Returning to menu...[/]");
                 return;
@@ -230,7 +216,7 @@ namespace BudgetTracker
             double totalExpenses = 0;
             double totalIncome = 0;
 
-            foreach(Transaction t in Transactions)
+            foreach (Transaction t in Transactions)
             {
                 if (t.Amount < 0)
                 {
@@ -250,9 +236,16 @@ namespace BudgetTracker
                          .Border(BoxBorder.Rounded)
                          .Padding(1, 1)
                          .BorderColor(Color.DarkCyan)
-                         .Header("[yellow]Summary[/]");
+                         .Header("[cyan]Summary[/]");
             AnsiConsole.Write(panel);
             Close();
+        }
+        public bool Close()
+        {
+            AnsiConsole.MarkupLine("[yellow]Press nny[green] key[/] to return to menu...[/]");
+
+            ConsoleKeyInfo keyInfo = Console.ReadKey(intercept: true);
+            return true;
         }
     }
 }

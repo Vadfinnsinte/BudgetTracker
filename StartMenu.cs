@@ -6,8 +6,9 @@ namespace BudgetTracker
 
     internal class StartMenu
     {
-        private BudgetManager _manager; // To make sure the same manager(transaktions) is used everywhere. 
-        public string Choice;
+        // To make sure the same manager(transactions) is used everywhere. 
+        private BudgetManager _manager; 
+        
 
         public StartMenu(BudgetManager manager)
         {
@@ -16,13 +17,11 @@ namespace BudgetTracker
 
         public void Menu()
         {
-
-
             bool keepRunning = true; // keeps the menu running
 
             while (keepRunning)
             {
-                Choice = AnsiConsole.Prompt(
+                string choice = AnsiConsole.Prompt(
                            new SelectionPrompt<string>()
                                .Title("[blue]Choose what you want to do:[/]")
                                .HighlightStyle(new Style(Color.Green))
@@ -30,13 +29,13 @@ namespace BudgetTracker
                                {
                                     "Add Transaction",
                                     "View All Transactions",
-                                    "Delete Transaction",
                                     "View Total Balance",
                                     "Show statistics",
+                                    "Delete Transaction",
                                     "Exit Program"
                                }));
 
-                switch (Choice)
+                switch (choice)
                 {
                     case "Add Transaction":
                         _manager.AddTransaction();
