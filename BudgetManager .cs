@@ -77,7 +77,7 @@ namespace BudgetTracker
                         new TextPrompt<string>("Do you want to save this information? ([green]y[/]/[red]n[/])")
                             .Validate(input =>
                                 input.ToLower() == "y" || input.ToLower() == "n"
-                                    ? ValidationResult.Success() 
+                                    ? ValidationResult.Success()
                                     : ValidationResult.Error("[red]Please enter y or n[/]")
                             )
                     ); // Validate the user wants to save transaction.
