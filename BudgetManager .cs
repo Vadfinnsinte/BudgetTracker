@@ -24,7 +24,7 @@ namespace BudgetTracker
                          new TextPrompt<string>("Description:"));
             if (description.ToLower() == "e") { AnsiConsole.MarkupLine("[red]Exiting to menu..[/]"); return; }
 
-            bool isCorrectNumber = false;
+            bool isCorrectNumber = false; // keeps Amount running until canceled or correct input.
             double amount = 0;
 
             while (!isCorrectNumber)
@@ -108,34 +108,10 @@ namespace BudgetTracker
                 {
                     foreach (Transaction t in Transactions)
                     {
-                        var table = new Table();
-                        table.AddColumn("Field");
-                        table.AddColumn("Value");
-
-                        table.AddRow("Description", t.Description);
-                        table.AddRow("Amount", t.Amount.ToString());
-                        table.AddRow("Category", t.Category);
-                        table.AddRow("Date", t.Date);
-
-                        var panel = new Panel(table)
-                        {
-                            Border = BoxBorder.Rounded,
-                            Header = new PanelHeader("transaction", Justify.Center),
-
-                        };
-
-                        AnsiConsole.Write(panel);
+                        t.ShowInfo();
                     }
                 }
-                string input = AnsiConsole.Prompt(
-                            new TextPrompt<string>("[green]enter [red]E[/] to go back to menu[/]")
-   );
-
-                if (input.ToLower() == "e")
-                {
-                    isShowing = false;
-                    AnsiConsole.MarkupLine("[red]Exiting to menu...[/]");
-                }
+                if (Close()) return;
 
             }
         }
@@ -147,6 +123,11 @@ namespace BudgetTracker
                      .Border(BoxBorder.Rounded)
                      .BorderColor(Color.Green);
             AnsiConsole.Write(panel);
+            Close();
+
+        }
+        public bool Close()
+        {
             AnsiConsole.MarkupLine("[yellow]Press [green]E[/] to exit to menu...[/]");
 
             ConsoleKeyInfo keyInfo = Console.ReadKey(intercept: true);
@@ -155,10 +136,10 @@ namespace BudgetTracker
             {
                 AnsiConsole.MarkupLine("\n[red]Exiting to menu...[/]");
 
-                return;
+                return true;
             }
+            return false;
         }
-
         public void DeleteTransaction()
         {
             Console.WriteLine("Coming soon..");
