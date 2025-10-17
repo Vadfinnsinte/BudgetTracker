@@ -1,7 +1,8 @@
-﻿using Spectre.Console;
+﻿using BudgetTracker.bankClasses;
+using Spectre.Console;
 
 
-namespace BudgetTracker
+namespace BudgetTracker.Menu
 {
 
     internal class StartMenu

@@ -1,7 +1,7 @@
 ﻿using Spectre.Console;
 
 
-namespace BudgetTracker
+namespace BudgetTracker.bankClasses
 {
     internal class BudgetManager
     {
@@ -20,6 +20,7 @@ namespace BudgetTracker
 
             string description = AnsiConsole.Prompt(
                          new TextPrompt<string>("Description:"));
+
             if (description.ToLower() == "e") { AnsiConsole.MarkupLine("[red]Returning to menu..[/]"); return; }
 
             bool isCorrectNumber = false; // keeps Amount running until canceled or correct input.
@@ -165,8 +166,10 @@ namespace BudgetTracker
 
 
             var choices = new List<string> { "[red]Back to menu[/]" };
+
+            // Creates a list of strings to work as choises for selectionPromt.
             choices.AddRange(Transactions
-                .Select((t, i) => $"{i + 1}. | {t.Description} | {t.Amount} USD | {t.Category} | {t.Date} |")); // Creates a list of strings to work as choises for selectionPromt.
+                .Select((t, i) => $"{i + 1}. | {t.Description} | {t.Amount} USD | {t.Category} | {t.Date} |")); 
 
             string selection = AnsiConsole.Prompt(
                 new SelectionPrompt<string>()
@@ -232,17 +235,20 @@ namespace BudgetTracker
                 $"[yellow]Total expenses:[/] [red]{totalExpenses}[/]\n" +
                 $"[yellow]Total income:[/] [green]{totalIncome}[/]"
             );
+
             var panel = new Panel(text)
                          .Border(BoxBorder.Rounded)
                          .Padding(1, 1)
                          .BorderColor(Color.DarkCyan)
                          .Header("[cyan]Summary[/]");
+
             AnsiConsole.Write(panel);
+
             Close();
         }
         public bool Close()
         {
-            AnsiConsole.MarkupLine("[yellow]Press nny[green] key[/] to return to menu...[/]");
+            AnsiConsole.MarkupLine("[yellow]Press any[green] key[/] to return to menu...[/]");
 
             ConsoleKeyInfo keyInfo = Console.ReadKey(intercept: true);
             return true;

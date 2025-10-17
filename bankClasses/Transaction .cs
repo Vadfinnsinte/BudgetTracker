@@ -1,8 +1,7 @@
-﻿
-using Spectre.Console;
+﻿using Spectre.Console;
 
 
-namespace BudgetTracker
+namespace BudgetTracker.bankClasses
 {
     internal class Transaction
     {
