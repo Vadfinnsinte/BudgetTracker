@@ -1,4 +1,7 @@
 ﻿
+using Spectre.Console;
+using System.Transactions;
+
 namespace BudgetTracker
 {
     internal class Transaction
@@ -6,11 +9,26 @@ namespace BudgetTracker
         public string Description;
         public double Amount;
         public string Category;
-        public DateTime Date;
+        public string Date;
 
         public void ShowInfo()
         {
+            var table = new Table();
+            table.AddColumn("Fält");
+            table.AddColumn("Värde");
 
+            table.AddRow("Description", Description);
+            table.AddRow("Amount", Amount.ToString());
+            table.AddRow("Category", Category);
+            table.AddRow("Date", Date);
+
+            var panel = new Panel(table)
+            {
+                Border = BoxBorder.Rounded,
+                Header = new PanelHeader("Transaktion", Justify.Center),
+            };
+
+            AnsiConsole.Write(panel);
         }
 
     }
